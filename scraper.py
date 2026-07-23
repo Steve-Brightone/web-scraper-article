@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import argparse
+import time
 
 
 def scrape_article(url):
@@ -81,3 +82,18 @@ if __name__ == "__main__":
 
     except requests.exceptions.RequestException:
         print("Could not access website")
+
+
+urls = [
+    "https://example.com/news1",
+    "https://example.com/news2"
+]
+
+while True:
+
+    for url in urls:
+        article = scrape_article(url)
+
+        print(article)
+
+    time.sleep(600)  # every 10 minutes
