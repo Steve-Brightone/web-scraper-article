@@ -23,7 +23,6 @@ def scrape_article(url):
     else:
         title = "Title not found"
 
-
     # Extract article paragraphs
     paragraphs = soup.find_all("p")
 
@@ -32,12 +31,30 @@ def scrape_article(url):
         for p in paragraphs
     )
 
+    # Extract author
+    author = soup.find(
+        "meta",
+        {"name": "author"}
+    )
+
+    # Extract date
+    date = soup.find(
+        "meta",
+        {"property": "article:published_time"}
+    )
+
+    if author:
+        author = author["content"]
+
+    if date:
+        date = date["content"]
 
     return {
         "title": title,
+        "author": author,
+        "date": date,
         "content": content
     }
-
 
 
 if __name__ == "__main__":
@@ -53,12 +70,14 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
+    try:
+        article = scrape_article(args.url)
 
-    article = scrape_article(args.url)
+        print("\nTITLE:")
+        print(article["title"])
 
+        print("\nARTICLE CONTENT:")
+        print(article["content"])
 
-    print("\nTITLE:")
-    print(article["title"])
-
-    print("\nARTICLE CONTENT:")
-    print(article["content"])
+    except requests.exceptions.RequestException:
+        print("Could not access website")
