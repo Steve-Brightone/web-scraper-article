@@ -96,4 +96,4 @@ while True:
 
         print(article)
 
-    time.sleep(600)  # every 10 minutes
+    time.sleep(6000)  # every 60 minutes or an hour, you can change the time as per your requirement
